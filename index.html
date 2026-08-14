@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>SeriesMash — Ranking de series</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="wrap header">
+    <div class="logo">📺</div>
+
+    <div>
+      <h1>SeriesMash</h1>
+      <p class="sub">
+        Comparación A/B para construir rankings de series según perfil y contexto.
+      </p>
+    </div>
+  </header>
+
+
+  <main class="wrap grid">
+
+    <!-- CONFIGURACIÓN -->
+    <section class="card">
+
+      <h2>1) Configura</h2>
+
+      <label for="segmentSelect">
+        Perfil
+      </label>
+
+      <select id="segmentSelect"></select>
+
+
+      <label for="contextSelect">
+        Contexto
+      </label>
+
+      <select id="contextSelect"></select>
+
+
+      <div class="row">
+
+        <button id="btnNewPair" class="ghost">
+          🔁 Nuevo duelo
+        </button>
+
+        <button id="btnReset" class="danger">
+          🧹 Reiniciar
+        </button>
+
+      </div>
+
+      <p class="hint">
+        💡 Usa <b>Nuevo duelo</b> si quieres cambiar la comparación.
+      </p>
+
+    </section>
+
+
+    <!-- VOTACIÓN -->
+    <section class="card">
+
+      <h2>2) Vota</h2>
+
+      <p id="question" class="question">
+        —
+      </p>
+
+
+      <div class="duel">
+
+        <button id="btnA" class="pick">
+
+          <span class="tag">
+            A
+          </span>
+
+          <span id="labelA" class="title">
+            —
+          </span>
+
+        </button>
+
+
+        <button id="btnB" class="pick">
+
+          <span class="tag">
+            B
+          </span>
+
+          <span id="labelB" class="title">
+            —
+          </span>
+
+        </button>
+
+      </div>
+
+
+      <p class="hint">
+        Cada voto modifica el ranking mediante Elo.
+      </p>
+
+
+      <div class="row">
+
+        <button id="btnExport" class="ghost">
+          ⬇️ Exportar votos
+        </button>
+
+        <button id="btnShowTop" class="primary">
+          🏆 Ver Top 10
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- RANKING -->
+    <section class="card">
+
+      <h2>3) Ranking Top 10</h2>
+
+      <div id="topBox" class="topbox"></div>
+
+      <p class="hint">
+        Ranking filtrado por el perfil y contexto seleccionados.
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <footer class="wrap foot">
+
+    <small>
+      SeriesMash — Algoritmo de comparación A/B + ranking Elo.
+    </small>
+
+  </footer>
+
+
+  <script src="app.js"></script>
+
+</body>
+</html>
